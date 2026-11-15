@@ -205,7 +205,7 @@ body:has(.mni-site) #root {
 .mni-hero {
   position: relative;
   z-index: 1;
-  height: 1813.2px;
+  height: max(760px, 100svh);
   overflow: visible;
   background: var(--mni-bg);
 }
@@ -428,12 +428,13 @@ body:has(.mni-site) #root {
   font: 11px var(--mni-mono);
 }
 
-/* Floating contact destination; no invented chat UI */
-.mni-open-chat {
+/* Fixed contact shortcut */
+.mni-contact-launcher {
   position: fixed;
   z-index: 90;
-  top: 57.3%;
-  right: 23px;
+  top: auto;
+  right: 24px;
+  bottom: 24px;
   display: grid;
   width: 72px;
   height: 72px;
@@ -443,12 +444,12 @@ body:has(.mni-site) #root {
   color: var(--mni-text) !important;
 }
 
-.mni-open-chat:hover {
+.mni-contact-launcher:hover {
   border-color: rgba(236, 232, 223, 0.55);
   background: #151515;
 }
 
-.mni-open-chat svg {
+.mni-contact-launcher svg {
   width: 26px;
   height: 26px;
   fill: none;
@@ -456,40 +457,6 @@ body:has(.mni-site) #root {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-/* Small Forkfolio credit, matching the reference's fixed lower-left mark */
-.mni-forkfolio-credit {
-  position: fixed;
-  z-index: 89;
-  bottom: 14px;
-  left: 14px;
-  display: flex;
-  width: 120px;
-  height: 64px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 3px;
-  border: 1px solid var(--mni-line);
-  border-radius: 14px;
-  background: rgba(10, 10, 10, 0.96);
-  color: var(--mni-text) !important;
-  font: 8px/1.2 var(--mni-mono);
-  letter-spacing: 0.045em;
-  text-transform: lowercase;
-}
-
-.mni-forkfolio-credit:hover {
-  border-color: rgba(236, 232, 223, 0.5);
-  background: #111;
-}
-
-.mni-forkfolio-mark {
-  display: block;
-  color: var(--mni-text);
-  font: 27px/0.9 var(--mni-display);
-  letter-spacing: 0;
 }
 
 /* Selected work: six editorial sticky plates */
@@ -1051,10 +1018,10 @@ body:has(.mni-site) #root {
   font: 10px/1.5 var(--mni-mono);
 }
 
-/* Minimal editorial footer with the reference attribution link */
+/* Personal portfolio footer */
 .mni-footer {
   display: flex;
-  min-height: 1000px;
+  min-height: 420px;
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
@@ -1164,7 +1131,7 @@ body:has(.mni-site) #root {
   }
 
   .mni-hero {
-    height: 1450px;
+    height: max(760px, 100svh);
   }
 
   .mni-hero h1 {
@@ -1250,7 +1217,7 @@ body:has(.mni-site) #root {
   }
 
   .mni-footer {
-    min-height: 680px;
+    min-height: 380px;
   }
 }
 
@@ -1294,7 +1261,7 @@ body:has(.mni-site) #root {
   }
 
   .mni-hero {
-    height: 1120px;
+    height: max(760px, 100svh);
     overflow: hidden;
   }
 
@@ -1383,7 +1350,7 @@ body:has(.mni-site) #root {
     font-size: 12px;
   }
 
-  .mni-open-chat {
+  .mni-contact-launcher {
     top: auto;
     right: 16px;
     bottom: 16px;
@@ -1391,18 +1358,7 @@ body:has(.mni-site) #root {
     height: 56px;
   }
 
-  .mni-forkfolio-credit {
-    bottom: 12px;
-    left: 12px;
-    width: 106px;
-    height: 54px;
-  }
-
-  .mni-forkfolio-mark {
-    font-size: 23px;
-  }
-
-  .mni-open-chat svg {
+  .mni-contact-launcher svg {
     width: 22px;
     height: 22px;
   }
@@ -1623,7 +1579,7 @@ body:has(.mni-site) #root {
   }
 
   .mni-footer {
-    min-height: 500px;
+    min-height: 340px;
     padding: 28px 22px 26px;
   }
 

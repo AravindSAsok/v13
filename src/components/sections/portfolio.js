@@ -198,8 +198,8 @@ const Portfolio = () => {
 
       <header className="mni-header" aria-label="Portfolio navigation">
         <div className="mni-header-stack">
-          <span className="mni-header-label">Stack</span>
-          <span>JavaScript, Python, Ruby, TypeScript</span>
+          <span className="mni-header-label">Role</span>
+          <span>AI / Backend / Full-stack Software Engineer</span>
         </div>
 
         <div className="mni-header-profile">
@@ -224,7 +224,7 @@ const Portfolio = () => {
           </p>
 
           <p className="mni-hero-statement">
-            18 projects in Python, JavaScript and TypeScript.
+            I build dependable backend systems and practical AI-powered products.
           </p>
 
           <figure className="mni-profile-figure">
@@ -508,22 +508,11 @@ const Portfolio = () => {
             <a href="https://github.com/AravindSAsok" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/aravind-asok/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href={'mailto:' + email}>Email ↗</a>
-            <a href="https://forkfolio.dev" target="_blank" rel="noopener noreferrer">Made with Forkfolio ↗</a>
-          </div>
+                      </div>
         </footer>
       </main>
 
-      <a
-        className="mni-forkfolio-credit"
-        href="https://forkfolio.dev"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Made with Forkfolio">
-        <span className="mni-forkfolio-mark" aria-hidden="true">ψ</span>
-        <span>made with forkfolio</span>
-      </a>
-
-      <a className="mni-open-chat" href="#contact" aria-label="Open contact form">
+      <a className="mni-contact-launcher" href="#contact" aria-label="Jump to contact form">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.4-3.1A7.5 7.5 0 1 1 20 11.5Z" />
         </svg>
