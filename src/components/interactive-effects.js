@@ -104,6 +104,9 @@ const InteractiveBackground = () => {
     let ripples = [];
     let lastRippleAt = 0;
     let travelSinceRipple = 0;
+    let lastTouchRippleAt = 0;
+    let lastTouchRippleX = -1000;
+    let lastTouchRippleY = -1000;
 
     const pointer = {
       x: -1000,
@@ -188,13 +191,51 @@ const InteractiveBackground = () => {
       pointer.lastY = y;
     };
 
+    const onPointerDown = event => {
+      // Touch devices do not have a hover cursor. Start the ripple directly
+      // on touch/pen contact instead of waiting for a synthetic click event.
+      if (event.pointerType !== 'touch' && event.pointerType !== 'pen') {
+        return;
+      }
+
+      const { clientX: x, clientY: y } = event;
+      pointer.targetX = x;
+      pointer.targetY = y;
+      pointer.lastX = x;
+      pointer.lastY = y;
+      travelSinceRipple = 0;
+      lastTouchRippleAt = performance.now();
+      lastTouchRippleX = x;
+      lastTouchRippleY = y;
+      addClickRipple(x, y);
+    };
+
+    const onPointerUp = event => {
+      if (event.pointerType !== 'touch' && event.pointerType !== 'pen') {
+        return;
+      }
+      pointer.lastX = null;
+      pointer.lastY = null;
+      travelSinceRipple = 0;
+    };
+
     const onPointerLeave = () => {
       pointer.lastX = null;
       pointer.lastY = null;
       travelSinceRipple = 0;
     };
 
-    const onClick = event => addClickRipple(event.clientX, event.clientY);
+    const onClick = event => {
+      // Browsers may synthesize click after pointerdown. Avoid drawing the
+      // same touch ripple twice while retaining normal mouse-click ripples.
+      const isRecentTouch = performance.now() - lastTouchRippleAt < 800;
+      const isSameTouch =
+        Math.hypot(event.clientX - lastTouchRippleX, event.clientY - lastTouchRippleY) < 48;
+      if (isRecentTouch && isSameTouch) {
+        return;
+      }
+      addClickRipple(event.clientX, event.clientY);
+    };
 
     const draw = (time, staticFrame = false, deltaFactor = 1) => {
       ctx.clearRect(0, 0, width, height);
@@ -296,7 +337,10 @@ const InteractiveBackground = () => {
     window.addEventListener('resize', resize, { passive: true });
 
     if (!reducedMotion) {
+      window.addEventListener('pointerdown', onPointerDown, { passive: true });
       window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('pointerup', onPointerUp, { passive: true });
+      window.addEventListener('pointercancel', onPointerUp, { passive: true });
       window.addEventListener('pointerleave', onPointerLeave);
       window.addEventListener('click', onClick, { passive: true });
       animationFrame = window.requestAnimationFrame(animate);
@@ -305,7 +349,10 @@ const InteractiveBackground = () => {
     return () => {
       window.cancelAnimationFrame(animationFrame);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       window.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('click', onClick);
     };

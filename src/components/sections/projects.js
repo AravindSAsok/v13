@@ -56,7 +56,9 @@ const StyledProject = styled.li`
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.24), 0 0 26px rgba(168, 255, 96, 0.065);
     }
 
-    .project-image img { transform: ${props => (props.$reduceMotion ? 'none' : 'scale(1.035)')}; }
+    .project-image img {
+      transform: ${props => (props.$reduceMotion ? 'none' : 'scale(1.035)')};
+    }
   }
 
   a {
@@ -76,7 +78,10 @@ const StyledProject = styled.li`
     border-radius: 15px;
     background: linear-gradient(145deg, rgba(17, 34, 64, 0.94), rgba(8, 20, 39, 0.98));
     box-shadow: 0 18px 55px rgba(0, 0, 0, 0.15);
-    transition: ${props => (props.$reduceMotion ? 'none' : 'transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease')};
+    transition: ${props =>
+    props.$reduceMotion
+      ? 'none'
+      : 'transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease'};
     overflow: hidden;
   }
 
@@ -88,7 +93,8 @@ const StyledProject = styled.li`
     overflow: hidden;
     border-radius: var(--border-radius) var(--border-radius) 0 0;
     border-bottom: 1px solid rgba(136, 146, 176, 0.12);
-    background: radial-gradient(ellipse at 50% 0%, rgba(168, 255, 96, 0.1), transparent 60%), #081426;
+    background: radial-gradient(ellipse at 50% 0%, rgba(168, 255, 96, 0.1), transparent 60%),
+      #081426;
 
     img {
       display: block;
@@ -176,7 +182,11 @@ const StyledProject = styled.li`
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .project-inner, .project-image img { transition: none !important; transform: none !important; }
+    .project-inner,
+    .project-image img {
+      transition: none !important;
+      transform: none !important;
+    }
   }
 
   .project-tech-list {
@@ -239,17 +249,20 @@ const Projects = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {
+      return;
+    }
 
     sr.reveal(revealTitle.current, srConfig());
     sr.reveal(revealArchiveLink.current, srConfig());
     revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 100)));
   }, [prefersReducedMotion]);
 
-  const GRID_LIMIT = 6;
+  // Keep the complete featured project set visible on the homepage.
+  const GRID_LIMIT = 8;
   const projects = data.projects.edges.filter(({ node }) => node);
-  const firstSix = projects.slice(0, GRID_LIMIT);
-  const projectsToShow = showMore ? projects : firstSix;
+  const initialProjects = projects.slice(0, GRID_LIMIT);
+  const projectsToShow = showMore ? projects : initialProjects;
 
   const projectInner = node => {
     const getImagePaths = image => {
@@ -362,7 +375,9 @@ const Projects = () => {
           <>
             {projectsToShow &&
               projectsToShow.map(({ node }, i) => (
-                <StyledProject key={i} $reduceMotion={prefersReducedMotion}>{projectInner(node)}</StyledProject>
+                <StyledProject key={i} $reduceMotion={prefersReducedMotion}>
+                  {projectInner(node)}
+                </StyledProject>
               ))}
           </>
         ) : (
