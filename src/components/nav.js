@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link, withPrefix } from 'gatsby';
+﻿import React, { useState, useEffect } from 'react';
+import { Link } from 'gatsby';
 import PropTypes from 'prop-types';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled, { css } from 'styled-components';
@@ -17,26 +17,12 @@ const StyledHeader = styled.header`
   padding: 0px 50px;
   width: 100%;
   height: var(--nav-height);
-  background: linear-gradient(180deg, rgba(8, 15, 30, 0.94), rgba(8, 15, 30, 0.76));
-  border-bottom: 1px solid rgba(136, 146, 176, 0.12);
+  background-color: rgba(11, 14, 20, 0.82);
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
   backdrop-filter: blur(10px);
   transition: var(--transition);
-
-  &:after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: ${props => props.scrollProgress}%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--green), rgba(87, 203, 255, 0.85));
-    box-shadow: 0 0 12px rgba(168, 255, 96, 0.32);
-    transition: width 100ms linear;
-    pointer-events: none;
-  }
 
   @media (max-width: 1080px) {
     padding: 0 40px;
@@ -52,7 +38,7 @@ const StyledHeader = styled.header`
       css`
         height: var(--nav-scroll-height);
         transform: translateY(0px);
-        background-color: rgba(10, 25, 47, 0.85);
+        background-color: rgba(11, 14, 20, 0.82);
         box-shadow: 0 10px 30px -10px var(--navy-shadow);
       `};
 
@@ -80,7 +66,7 @@ const StyledNav = styled.nav`
     ${({ theme }) => theme.mixins.flexCenter};
 
     a {
-      color: var(--green);
+      color: var(--gold);
       width: 42px;
       height: 42px;
       position: relative;
@@ -105,11 +91,10 @@ const StyledNav = styled.nav`
         }
       }
 
-      &:hover { transform: translate(-4px, -4px); }
-
-      &:focus-visible {
-        outline: 2px dashed var(--green);
-        outline-offset: 5px;
+      &:hover,
+      &:focus {
+        outline: 0;
+        transform: translate(-4px, -4px);
       }
     }
   }
@@ -136,52 +121,17 @@ const StyledLinks = styled.div`
       font-size: var(--fz-xs);
 
       a {
-        padding: 10px 12px;
-        border-radius: 7px;
-        position: relative;
-        transition: ${props => (props.$reduceMotion ? 'none' : 'color 220ms ease, background 220ms ease')};
-
-        &:after {
-          content: '';
-          position: absolute;
-          right: 12px;
-          bottom: 4px;
-          left: 12px;
-          height: 1px;
-          background: var(--green);
-          opacity: ${props => (props.$reduceMotion ? 1 : 0)};
-          transform: ${props => (props.$reduceMotion ? 'none' : 'scaleX(0)')};
-          transform-origin: left center;
-          transition: ${props => (props.$reduceMotion ? 'none' : 'transform 220ms ease, opacity 220ms ease')};
-        }
-
-        &[aria-current='location'] {
-          color: var(--green);
-          background: rgba(168, 255, 96, 0.075);
-
-          &:after { opacity: 1; transform: scaleX(1); }
-        }
-
-        &:hover {
-          background: rgba(168, 255, 96, 0.07);
-          &:after { opacity: 0.8; transform: scaleX(1); }
-        }
-
-        &:focus-visible:after { opacity: 1; transform: scaleX(1); }
+        padding: 10px;
 
         &:before {
           content: '0' counter(item) '.';
           margin-right: 5px;
-          color: var(--green);
+          color: var(--gold);
           font-size: var(--fz-xxs);
           text-align: right;
         }
       }
     }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    a, a:after { transition: none !important; }
   }
 `;
 
@@ -189,43 +139,50 @@ const Nav = ({ isHome }) => {
   const [isMounted, setIsMounted] = useState(!isHome);
   const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState('');
+  const [activeSection, setActiveSection] = useState('home');
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const handleScroll = () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-    setScrolledToTop(scrollTop < 50);
-    setScrollProgress(scrollableHeight > 0 ? Math.min(100, (scrollTop / scrollableHeight) * 100) : 0);
+    setScrolledToTop(window.pageYOffset < 50);
   };
 
   useEffect(() => {
-    const timeout = prefersReducedMotion ? null : setTimeout(() => setIsMounted(true), 100);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
+    if (prefersReducedMotion) {
+      return;
+    }
 
-    const sectionIds = navLinks.map(({ url }) => url.split('#')[1]).filter(Boolean);
-    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
-    let observer;
-    if ('IntersectionObserver' in window && sections.length) {
-      observer = new IntersectionObserver(entries => {
+    const timeout = setTimeout(() => {
+      setIsMounted(true);
+    }, 100);
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      clearTimeout(timeout);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const ids = navLinks.map(({ url }) => url.split('#')[1]).filter(Boolean);
+    const nodes = ids.map(id => document.getElementById(id)).filter(Boolean);
+    if (!('IntersectionObserver' in window) || !nodes.length) {
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      entries => {
         const visible = entries
           .filter(entry => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveSection(visible.target.id);
-      }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.15, 0.35, 0.6] });
-      sections.forEach(section => observer.observe(section));
-    }
-
-    return () => {
-      if (observer) observer.disconnect();
-      if (timeout) clearTimeout(timeout);
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, [prefersReducedMotion]);
+        if (visible) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.2, 0.5] },
+    );
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 
   const timeout = isHome ? loaderDelay : 0;
   const fadeClass = isHome ? 'fade' : '';
@@ -234,7 +191,7 @@ const Nav = ({ isHome }) => {
   const Logo = (
     <div className="logo" tabIndex="-1">
       {isHome ? (
-        <a href={withPrefix("/")} aria-label="home">
+        <a href="/" aria-label="home">
           <div className="logo-container">
             <IconLogo />
           </div>
@@ -250,18 +207,22 @@ const Nav = ({ isHome }) => {
   );
 
   return (
-    <StyledHeader scrollDirection={scrollDirection} scrolledToTop={scrolledToTop} scrollProgress={scrollProgress}>
+    <StyledHeader scrollDirection={scrollDirection} scrolledToTop={scrolledToTop}>
       <StyledNav>
         {prefersReducedMotion ? (
           <>
             {Logo}
 
-            <StyledLinks $reduceMotion={prefersReducedMotion}>
+            <StyledLinks>
               <ol>
                 {navLinks &&
                   navLinks.map(({ url, name }, i) => (
                     <li key={i}>
-                      <Link to={url} aria-current={activeSection && url.endsWith(`#${activeSection}`) ? 'location' : undefined}>{name}</Link>
+                      <Link
+                        to={url}
+                        aria-current={activeSection === url.split('#')[1] ? 'location' : undefined}>
+                        {name}
+                      </Link>
                     </li>
                   ))}
               </ol>
@@ -279,7 +240,7 @@ const Nav = ({ isHome }) => {
               )}
             </TransitionGroup>
 
-            <StyledLinks $reduceMotion={prefersReducedMotion}>
+            <StyledLinks>
               <ol>
                 <TransitionGroup component={null}>
                   {isMounted &&
@@ -287,7 +248,13 @@ const Nav = ({ isHome }) => {
                     navLinks.map(({ url, name }, i) => (
                       <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
                         <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
-                          <Link to={url} aria-current={activeSection && url.endsWith(`#${activeSection}`) ? 'location' : undefined}>{name}</Link>
+                          <Link
+                            to={url}
+                            aria-current={
+                              activeSection === url.split('#')[1] ? 'location' : undefined
+                            }>
+                            {name}
+                          </Link>
                         </li>
                       </CSSTransition>
                     ))}

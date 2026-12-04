@@ -6,7 +6,7 @@ module.exports = {
   siteMetadata: {
     title: 'Aravind S Asok',
     description:
-      'Aravind S Asok is a Software Engineer focused on building scalable backend systems, reliable APIs, and AI-powered applications.',
+      'Aravind S Asok is an AI and Backend Engineer with 5+ years of experience building production APIs, backend platforms, and LLM-powered applications.',
     siteUrl: 'https://aravindsasok.github.io/v13',
     image: '/og.png',
   },

@@ -1,8 +1,8 @@
----
+﻿---
 date: '2'
 title: 'Multi-Agent Workflow Automation Platform'
 showInFeatured: true
-order: 5
+order: 1
 github: ''
 external: ''
 cta: ''

@@ -1,16 +1,14 @@
 ---
 date: '2021-01-01'
 title: 'Software Engineer'
-company: 'Revyrie Global'
-location: 'Technopark, Trivandrum'
+company: 'Revyrie'
+location: 'Global Technopark, Thiruvananthapuram, India'
 range: '2021 - 2025'
 url: ''
 showInJobs: true
 ---
 
-- Developed scalable backend services and REST APIs using Node.js and Python
-- Designed relational database schemas and optimized SQL queries using PostgreSQL and MySQL
-- Integrated Stripe and external APIs into backend applications
-- Implemented authentication, authorization, and role-based access control
-- Worked with Docker and CI/CD workflows for application development and deployment
-- Mentored junior engineers and contributed to code reviews and backend architecture decisions
+- Built and maintained production Node.js and Python backend services and REST APIs.
+- Integrated Stripe payments and third-party APIs; implemented authentication and role-based access control.
+- Designed PostgreSQL/MySQL schemas and SQL queries; containerized services with Docker and supported CI/CD.
+- Investigated production incidents, performed root-cause analysis, documented runbooks and mentored junior engineers.

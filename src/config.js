@@ -2,39 +2,22 @@ module.exports = {
   email: 'aravindsasok@outlook.com',
 
   socialMedia: [
-    {
-      name: 'GitHub',
-      url: 'https://github.com/AravindSAsok',
-    },
-    {
-      name: 'Linkedin',
-      url: 'https://www.linkedin.com/in/aravind-asok/',
-    },
+    { name: 'GitHub', url: 'https://github.com/AravindSAsok' },
+    { name: 'Linkedin', url: 'https://www.linkedin.com/in/aravind-asok/' },
   ],
 
   navLinks: [
-    {
-      name: 'About',
-      url: '/#about',
-    },
-    {
-      name: 'Experience',
-      url: '/#jobs',
-    },
-    {
-      name: 'Work',
-      url: '/#projects',
-    },
-    {
-      name: 'Contact',
-      url: '/#contact',
-    },
+    { name: 'About', url: '/#about' },
+    { name: 'Expertise', url: '/#expertise' },
+    { name: 'Experience', url: '/#jobs' },
+    { name: 'Work', url: '/#projects' },
+    { name: 'Contact', url: '/#contact' },
   ],
 
   colors: {
-    green: '#a8ff60',
-    navy: '#0a192f',
-    darkNavy: '#020c1b',
+    gold: '#FF5555',
+    navy: '#0B0E14',
+    darkNavy: '#080B11',
   },
 
   srConfig: (delay = 200, viewFactor = 0.25) => ({
@@ -49,11 +32,6 @@ module.exports = {
     reset: false,
     useDelay: 'always',
     viewFactor,
-    viewOffset: {
-      top: 75,
-      right: 0,
-      bottom: 0,
-      left: 0,
-    },
+    viewOffset: { top: 75, right: 0, bottom: 0, left: 0 },
   }),
 };

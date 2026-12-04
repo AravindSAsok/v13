@@ -1,8 +1,8 @@
----
+﻿---
 date: '1'
 title: 'AI-Powered Practice Management Suite'
 showInFeatured: true
-order: 4
+order: 2
 github: ''
 external: ''
 cta: ''

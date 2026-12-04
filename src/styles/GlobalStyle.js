@@ -1,4 +1,4 @@
-import { createGlobalStyle } from 'styled-components';
+﻿import { createGlobalStyle } from 'styled-components';
 import fonts from './fonts';
 import variables from './variables';
 import TransitionStyles from './TransitionStyles';
@@ -74,7 +74,8 @@ const GlobalStyle = createGlobalStyle`
     overflow-x: hidden;
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
-    background: radial-gradient(ellipse at 82% 8%, rgba(168, 255, 96, 0.055), transparent 34%), radial-gradient(ellipse at 12% 58%, rgba(87, 203, 255, 0.035), transparent 38%), var(--navy);
+    background-color: var(--navy);
+    background-image: radial-gradient(ellipse at 50% -20%, rgba(35, 49, 70, 0.22), transparent 55%);
     color: var(--slate);
     font-family: var(--font-sans);
     font-size: var(--fz-xl);
@@ -112,6 +113,8 @@ const GlobalStyle = createGlobalStyle`
   }
 
   main {
+    position: relative;
+    z-index: 1;
     margin: 0 auto;
     width: 100%;
     max-width: 1600px;
@@ -144,7 +147,8 @@ const GlobalStyle = createGlobalStyle`
   }
 
   section {
-    scroll-margin-top: calc(var(--nav-scroll-height) + 24px);
+    position: relative;
+    scroll-margin-top: 100px;
     margin: 0 auto;
     padding: 100px 0;
     max-width: 1000px;
@@ -167,6 +171,7 @@ const GlobalStyle = createGlobalStyle`
     margin: 0 0 10px 0;
     font-weight: 600;
     color: var(--lightest-slate);
+    font-family: var(--font-display);
     line-height: 1.1;
   }
 
@@ -182,6 +187,8 @@ const GlobalStyle = createGlobalStyle`
 
   .numbered-heading {
     display: flex;
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
     align-items: center;
     position: relative;
     margin: 10px 0 40px;
@@ -195,7 +202,7 @@ const GlobalStyle = createGlobalStyle`
       counter-increment: section;
       content: '0' counter(section) '.';
       margin-right: 10px;
-      color: var(--green);
+      color: var(--gold);
       font-family: var(--font-mono);
       font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
       font-weight: 400;
@@ -262,7 +269,7 @@ const GlobalStyle = createGlobalStyle`
 
     &:hover,
     &:focus {
-      color: var(--green);
+      color: var(--gold);
     }
 
     &.inline-link {
@@ -323,17 +330,17 @@ const GlobalStyle = createGlobalStyle`
         padding-left: 30px;
         margin-bottom: 10px;
         &:before {
-          content: '▹';
+          content: '>';
           position: absolute;
           left: 0;
-          color: var(--green);
+          color: var(--gold);
         }
       }
     }
   }
 
   blockquote {
-    border-left-color: var(--green);
+    border-left-color: var(--gold);
     border-left-style: solid;
     border-left-width: 1px;
     margin-left: 0px;
@@ -373,7 +380,7 @@ const GlobalStyle = createGlobalStyle`
 
     &:hover,
     &:focus {
-      background-color: var(--green);
+      background-color: var(--gold);
       color: var(--navy);
       top: 0;
       left: 0;
@@ -388,18 +395,18 @@ const GlobalStyle = createGlobalStyle`
 
   #portfolio-logo,
   #loader-logo {
-    color: var(--green);
+    color: var(--gold);
   }
 
   .overline {
-    color: var(--green);
+    color: var(--gold);
     font-family: var(--font-mono);
     font-size: var(--fz-md);
     font-weight: 400;
   }
 
   .subtitle {
-    color: var(--green);
+    color: var(--gold);
     margin: 0 0 20px 0;
     font-size: var(--fz-md);
     font-family: var(--font-mono);
@@ -422,7 +429,7 @@ const GlobalStyle = createGlobalStyle`
     display: flex;
     align-items: center;
     margin-bottom: 50px;
-    color: var(--green);
+    color: var(--gold);
 
     .arrow {
       display: block;
@@ -443,44 +450,6 @@ const GlobalStyle = createGlobalStyle`
 
   .gatsby-image-outer-wrapper {
     height: 100%;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-
-    *,
-    *:before,
-    *:after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
-  html.route-leaving #content {
-    opacity: 0.72;
-    transform: translateY(5px);
-    transition: opacity 140ms ease, transform 140ms ease;
-  }
-
-  html.route-entering #content {
-    animation: route-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  @keyframes route-enter {
-    from { opacity: 0.72; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html.route-leaving #content,
-    html.route-entering #content {
-      animation: none !important;
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
   }
 
   ${TransitionStyles};

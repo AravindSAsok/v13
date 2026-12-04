@@ -8,12 +8,12 @@ const IconLogo = () => (
     viewBox="0 0 100 100"
     width="100%"
     height="100%">
-    <title>Aravind A logo</title>
-    <path fill="currentColor" d="M50 5 11 27v45l39 23 39-22V28L50 5Z" />
+    <title>Aravind S Asok monogram</title>
+    <path fill="currentColor" d="M50 5 L11 27 V72 L50 95 L89 73 V28 Z" />
     <path
       fill="var(--navy)"
       fillRule="evenodd"
-      d="M50 27 34 68h6l3.5-10h13L60 68h6L50 27Zm0 9 4.5 17h-9L50 36Z"
+      d="M50 27 L31 70 H40 L44 59 H56 L60 70 H69 Z M50 39 L54 52 H46 Z"
     />
   </svg>
 );

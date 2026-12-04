@@ -1,7 +1,7 @@
----
+﻿---
 title: 'EvidencePilot'
 showInFeatured: true
-order: 2
+order: 3
 github: 'https://github.com/AravindSAsok/EvidencePilot'
 external: 'https://evidencepilot.streamlit.app/'
 cta: ''

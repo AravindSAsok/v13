@@ -1,20 +1,28 @@
 import React from 'react';
-import { ThemeProvider } from 'styled-components';
-import { Head } from '@components';
-import { GlobalStyle, theme } from '@styles';
-import Portfolio from '@components/sections/portfolio';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { Layout, Hero, About, Jobs, Featured, Projects, Contact } from '@components';
+import Expertise from '@components/sections/expertise';
+import Education from '@components/sections/education';
 
-const IndexPage = () => (
-  <ThemeProvider theme={theme}>
-    <>
-      <GlobalStyle />
-      <Head
-        title="Aravind S Asok"
-        description="Aravind S Asok — software engineer building reliable backend systems, APIs, and practical AI applications."
-      />
-      <Portfolio />
-    </>
-  </ThemeProvider>
+const StyledMainContainer = styled.main`
+  counter-reset: section;
+`;
+
+const IndexPage = ({ location }) => (
+  <Layout location={location}>
+    <StyledMainContainer className="fillHeight">
+      <Hero />
+      <About />
+      <Expertise />
+      <Jobs />
+      <Education />
+      <Featured />
+      <Projects />
+      <Contact />
+    </StyledMainContainer>
+  </Layout>
 );
 
+IndexPage.propTypes = { location: PropTypes.object.isRequired };
 export default IndexPage;
